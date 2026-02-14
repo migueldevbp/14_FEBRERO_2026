@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Sheylhi ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff4e8b,#ff758c);
+overflow-x:hidden;
+color:white;
+text-align:center;
+}
+
+/* ================= CARTA ================= */
+
+.envelope-wrapper{
+margin-top:80px;
+display:flex;
+justify-content:center;
+}
+
+.envelope{
+position:relative;
+width:300px;
+height:200px;
+background:#ff3366;
+cursor:pointer;
+transition:transform 1s;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff4e8b;
+clip-path:polygon(0 0,100% 0,50% 60%);
+transition:1s;
+}
+
+.letter{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+color:#ff3366;
+padding:20px;
+box-sizing:border-box;
+transform:translateY(100%);
+transition:1s;
+}
+
+.envelope.open:before{
+transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+transform:translateY(0);
+}
+
+.letter h2{
+margin-top:20px;
+}
+
+/* ================= CUENTA REGRESIVA ================= */
+
+#countdown{
+margin-top:40px;
+font-size:1.5em;
+}
+
+/* ================= GALERÍA ================= */
+
+.gallery{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.gallery img{
+width:250px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+transition:0.5s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* ================= BOTONES HISTORIA ================= */
+
+.story{
+margin-top:40px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff3366;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+button:hover{
+background:#ffe6ef;
+}
+
+/* ================= CORAZONES ================= */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* ================= CANVAS FUEGOS ================= */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b7d38d9c3.mp3?filename=romantic-ambient-110121.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Feliz 14 de Febrero, Sheylhi ❤️</h1>
+
+<div class="envelope-wrapper">
+<div class="envelope" onclick="openLetter(this)">
+<div class="letter">
+<h2>Para mi amor</h2>
+<p>
+Desde que llegaste a mi vida, todo cambió.  
+Eres mi calma, mi alegría y mi mejor decisión.  
+Siempre te elegiría a ti.  
+Con amor, Miguel ❤️
+</p>
+</div>
+</div>
+</div>
+
+<div id="countdown"></div>
+
+<div class="gallery">
+<img src="IMG_7002.jpg">
+<img src="IMG_7219.jpg">
+</div>
+
+<div class="story">
+<h2>Nuestra Historia</h2>
+<button onclick="showStory(1)">Cómo empezó 💕</button>
+<button onclick="showStory(2)">Nuestro momento especial ✨</button>
+<button onclick="showStory(3)">El futuro 🚀</button>
+<p id="storyText"></p>
+</div>
+
+<script>
+
+/* ================= ABRIR CARTA ================= */
+function openLetter(el){
+el.classList.toggle("open");
+}
+
+/* ================= CUENTA REGRESIVA ================= */
+
+/* ================= HISTORIA ================= */
+function showStory(num){
+const text=document.getElementById("storyText");
+if(num==1){
+text.innerHTML="Todo empezó con una sonrisa que nunca olvidé..., cuando me pfrciste silicona en vez de super Gluee jejeje ... ";
+}
+if(num==2){
+text.innerHTML="El día que te vi por primera vez y rompi la cabeza de Gaspar solo para ir a verte en tu tienda";
+}
+if(num==3){
+text.innerHTML="Quiero pasar el resto de mi vida a tu lado, mi amor.";
+}
+}
+
+/* ================= CORAZONES ================= */
+function crearCorazon(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(crearCorazon,300);
+
+/* ================= FUEGOS ARTIFICIALES ================= */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(){
+const x=Math.random()*canvas.width;
+const y=Math.random()*canvas.height/2;
+for(let i=0;i<50;i++){
+ctx.beginPath();
+ctx.arc(x+Math.random()*100-50,y+Math.random()*100-50,2,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+}
+}
+
+setInterval(()=>{
+ctx.clearRect(0,0,canvas.width,canvas.height);
+firework();
+},1500);
+
+</script>
+
+</body>
+</html>
